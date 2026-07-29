@@ -4,7 +4,7 @@
 
 - **📧 信件整理** — 你的公司信箱（Outlook/IMAP）未讀信，依客戶分組，每封配一句
   AI 摘要與急迫度標籤（today／soon／fyi），並列出你已回信的確認。
-- **🗓️ 今日行程** — 會議室系統裡與你相關的會議＋你自己 Google 日曆上的活動。
+- **🗓️ 今日行程** — 你 **Google 日曆**上的活動（預設）。公司內部使用者可另外串接會議室預約系統（`meeting_project`，選配）。
 
 平常用「回覆 LINE 訊息」下指令：**`王大明不用回`** 之後的報告都不再顯示這位寄件者
 的未讀信；**`王大明這次不用回`** 只跳過下一次；**`取消封鎖 王大明`** 解除。
@@ -28,7 +28,7 @@
 | 3 | 公司信箱的 IMAP 帳密與主機位址 | 問 IT（例：`mail.example.com.tw`，走 TLS） | — |
 | 4 | Anthropic API key（信件 AI 摘要用） | <https://console.anthropic.com/> | 低用量、按量計費；沒有 key 報告照樣寄，只是信件沒有摘要 |
 | 5 | 自己的 Firebase 專案（存你的「不用回」名單） | <https://console.firebase.google.com/>（建立專案 → 啟用 Firestore） | 免費 Spark 方案即可 |
-| 6 | （可選）團隊共用的會議室系統 project id | 問已經在用的同事 | — |
+| 6 | （公司內選配）會議室系統 project id——只有公司同事需要 | 向已在用的同事索取 | — |
 
 ---
 
@@ -100,7 +100,7 @@
 | `ANTHROPIC_API_KEY` | Anthropic API key（信件摘要＋市場整理分析用） |
 | `CLAUDE_CODE_OAUTH_TOKEN` | （可選）沒有 `ANTHROPIC_API_KEY` 時，市場整理分析改用這個（見步驟 8） |
 | `CONFIG_JSON` | **把你整份 config.json 的內容原樣貼進來**。因為 config.json 不會被 commit，GitHub Actions 執行時是靠這個 Secret 重建它 |
-| `GCAL_ICS_URL` | （可選）Google 日曆的「私人 iCal 網址」，行程會合併進報告 |
+| `GCAL_ICS_URL` | **行程來源（建議必設）**：Google 日曆的「私人 iCal 網址」（日曆設定 → 整合日曆 → .ics 私人網址） |
 | `GCAL_OFFICE_ICS_URL` | （可選）第二個日曆的 iCal 網址 |
 
 > ⚠️ 之後每次修改 config.json，記得回來**同步更新 `CONFIG_JSON` 這個 Secret**，

@@ -51,7 +51,7 @@
   <div class="band"></div>
   <div class="sub">整理信件・回報行程・晨間市場分析 — 全自動推播到你的 LINE</div>
   <div class="sub" style="font-size:10.5pt;">空白模板版:手冊中的「王小明 / A1234 / example.com.tw」皆為虛構範例,請替換為你自己的資料。每個人各自架設、各自的金鑰與資料,彼此完全獨立。</div>
-  <div class="meta">內部教學文件・文中畫面為示意圖,實際依各服務當下介面為準</div>
+  <div class="meta">教學文件・文中畫面為示意圖,實際依各服務當下介面為準</div>
 </div>
 
 <!-- ===================== 目錄+總覽 ===================== -->
@@ -73,7 +73,7 @@
 <p>這套小助理每個上班日固定時段(預設 <b>07:05 / 09:05 / 11:05 / 13:05 / 15:05 / 17:05</b>)推一則 LINE 訊息給你:</p>
 <ul>
   <li><b>📧 信件整理</b> — 公司信箱未讀信,依客戶分組、附急迫度判讀,以及已回信確認。</li>
-  <li><b>🗓️ 今日行程</b> — 會議室系統裡與你相關的會議+你 Google 日曆上的活動。</li>
+  <li><b>🗓️ 今日行程</b> — 你 <b>Google 日曆</b>上的活動(預設)。公司內部使用者可另外串接會議室預約系統,見各步驟的「公司內選配」註記。</li>
   <li><b>🧭 市場整理分析(選配)</b> — 第一個時段(07:05)附一段 AI 晨報,預設涵蓋台美股大盤與美元匯率,主題可自訂增減。</li>
 </ul>
 <p>平常用「回覆 LINE 訊息」下指令,例如 <code>王大明不用回</code> 之後的報告就不再顯示這位寄件者的未讀信。</p>
@@ -85,7 +85,7 @@
 <h3>架構一覽(誰在做什麼)</h3>
 <table>
   <tr><th>元件</th><th>角色</th><th>放在哪</th></tr>
-  <tr><td>GitHub Actions</td><td>定時執行主程式:讀信箱/會議室/行情,組報告推 LINE</td><td>你 fork 的 repo(免費)</td></tr>
+  <tr><td>GitHub Actions</td><td>定時執行主程式:讀信箱/日曆/行情,組報告推 LINE</td><td>你 fork 的 repo(免費)</td></tr>
   <tr><td>Apps Script</td><td>接收 LINE 指令寫入 Firebase;並負責定時觸發報告</td><td>你的 Google 帳號(免費)</td></tr>
   <tr><td>Firebase Firestore</td><td>存「不用回」名單等個人設定</td><td>你自己的專案(免費)</td></tr>
   <tr><td>LINE Messaging API</td><td>推播訊息、接收回覆</td><td>你自己的 channel(免費)</td></tr>
@@ -101,7 +101,7 @@
   <tr><td>2</td><td>LINE Messaging API channel</td><td>developers.line.biz</td><td>免費</td></tr>
   <tr><td>3</td><td>公司信箱 IMAP 帳密與主機</td><td>詢問資訊部門(走 TLS 加密)</td><td>—</td></tr>
   <tr><td>4</td><td>自己的 Firebase 專案</td><td>console.firebase.google.com</td><td>免費</td></tr>
-  <tr><td>5</td><td>(選配)會議室系統共用 project id</td><td>詢問已在用的同事</td><td>—</td></tr>
+  <tr><td>5</td><td>(公司內選配)會議室系統 project id——只有公司同事需要</td><td>向已在用的同事索取</td><td>—</td></tr>
   <tr><td>6</td><td>(選配)市場分析金鑰</td><td>見第 10 章(有免費與低費用選項)</td><td>視方案</td></tr>
 </table>
 <div class="warn">全程<b>所有密碼與金鑰只放 GitHub Secrets 或 Apps Script 指令碼屬性</b>——不出現在任何程式碼或設定檔。</div>
@@ -128,7 +128,7 @@
   <tr><td>me_id / me_name</td><td>你的工號與姓名(比對會議、辨識信件)</td></tr>
   <tr><td>mention_aliases</td><td>代表「這封信在講我」的字串:英文名、縮寫、中文姓名</td></tr>
   <tr><td>report_title</td><td>每則訊息的第一行,例:「小明!跟你報告~」</td></tr>
-  <tr><td>meeting_project</td><td>共用會議室系統 project id(唯讀;沒用就留空)</td></tr>
+  <tr><td>meeting_project</td><td><b>公司內選配</b>:會議室系統 project id(向同事索取)。外部使用者<b>留空</b>,行程即為純 Google 日曆</td></tr>
   <tr><td>directives_project</td><td><b>你自己的</b> Firebase project id(第 7 章建立)</td></tr>
   <tr><td>mail_host / internal_domain</td><td>IMAP 主機;公司信箱網域(此網域的信標為「內部」)</td></tr>
   <tr><td>customer_map / thread_signals</td><td>寄件網域→客戶簡稱;信件內容關鍵字→客戶</td></tr>
@@ -163,7 +163,7 @@
   <tr><td>LINE_TOKEN / LINE_USER</td><td>步驟三取得的 token 與 userId</td></tr>
   <tr><td>MAIL_USER / MAIL_PW / MAIL_HOST</td><td>公司信箱帳號、密碼、IMAP 主機</td></tr>
   <tr><td>CONFIG_JSON</td><td><b>整份 config.json 內容原樣貼上</b>(排程執行時靠它重建設定)</td></tr>
-  <tr><td>GCAL_ICS_URL(選配)</td><td>Google 日曆「私人 iCal 網址」,行程併入報告</td></tr>
+  <tr><td>GCAL_ICS_URL(<b>行程來源,建議必設</b>)</td><td>Google 日曆的「私人 iCal 網址」(日曆設定 → 整合日曆 → 私人網址 .ics)——「今日行程」預設就是讀這個</td></tr>
   <tr><td>ANTHROPIC_API_KEY 或 CLAUDE_CODE_OAUTH_TOKEN(選配)</td><td>市場分析引擎,見第 10 章</td></tr>
 </table>
 <div class="warn">之後每次修改 config.json,記得<b>同步更新 CONFIG_JSON</b>,否則排程跑的還是舊設定。</div>
@@ -283,7 +283,7 @@ service cloud.firestore {
 </table>
 <ul>
   <li><b>信件整理</b>:未讀信依客戶分組附摘要與急迫度;已讀/已回的信自動歸檔到客戶資料夾。</li>
-  <li><b>今日行程</b>:會議室系統中出席名單有你的會議+你的 Google 日曆,已開始的自動略過。</li>
+  <li><b>今日行程</b>:你的 Google 日曆活動(已開始的自動略過);有串接會議室系統的公司使用者,另會列出出席名單有你的會議。</li>
 </ul>
 </div>
 
@@ -306,7 +306,8 @@ service cloud.firestore {
   <tr><td>指令沒反應</td><td>webhook 沒 Verify;或 .gs 改了沒 New version 重新部署</td></tr>
   <tr><td>報告時間不對/沒發</td><td>TRIGGER_HOURS 改了沒重跑 setupTriggers();或 Apps Script 時區不是 Asia/Taipei</td></tr>
   <tr><td>信件區顯示讀取失敗</td><td>MAIL_* secrets 有誤,或信箱不支援 IMAP——找資訊部門</td></tr>
-  <tr><td>會議沒出現</td><td>config 的 me_id 與會議室系統工號不一致</td></tr>
+  <tr><td>行程沒出現</td><td>GCAL_ICS_URL 沒設或網址失效(日曆重設過私人網址要重貼)</td></tr>
+  <tr><td>會議室的會議沒出現(公司內)</td><td>meeting_project 沒填,或 me_id 與會議室系統工號不一致</td></tr>
   <tr><td>市場分析沒出現</td><td>兩個分析金鑰都沒設(本來就選配);或看 Actions log</td></tr>
 </table>
 </div>
