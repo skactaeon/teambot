@@ -1,0 +1,51 @@
+<!-- 示意圖，非實際畫面截圖；操作介面可能隨服務改版而略有不同 -->
+<svg viewBox="0 0 900 560" xmlns="http://www.w3.org/2000/svg" font-family="'Noto Sans TC','Microsoft JhengHei',sans-serif">
+  <rect x="0" y="0" width="900" height="560" rx="16" fill="#ffffff" stroke="#e0e0e0"/>
+  <rect x="0" y="0" width="900" height="34" rx="16" fill="#f2f2f2"/>
+  <rect x="0" y="18" width="900" height="16" fill="#f2f2f2"/>
+  <g stroke="#6b7075" stroke-width="1.6" fill="none"><line x1="812" y1="17" x2="824" y2="17"/><rect x="840" y="11" width="12" height="12" rx="1"/><line x1="868" y1="11" x2="880" y2="23"/><line x1="868" y1="23" x2="880" y2="11"/></g>
+
+  <rect x="0" y="34" width="900" height="50" fill="#06c755"/>
+  <text x="30" y="65" font-size="16" fill="#ffffff" font-weight="bold">LINE Developers Console — teambot channel</text>
+
+  <!-- 分頁列 -->
+  <rect x="0" y="84" width="900" height="34" fill="#f6f8fa" stroke="#eaeaea"/>
+  <text x="40" y="106" font-size="12" fill="#57606a">Channel settings</text>
+  <text x="180" y="106" font-size="12" fill="#57606a">Basic settings</text>
+  <text x="320" y="106" font-size="12" fill="#06c755" font-weight="bold">Messaging API</text>
+
+  <!-- Channel access token 區塊 -->
+  <text x="30" y="150" font-size="14" fill="#24292f" font-weight="bold">Channel access token (long-lived)</text>
+  <rect x="30" y="164" width="500" height="44" rx="6" fill="#f6f8fa" stroke="#d0d7de"/>
+  <text x="46" y="191" font-size="12" fill="#57606a" font-family="monospace">xxxxxxxx...................................</text>
+  <text x="480" y="191" font-size="14" fill="#57606a">⧉</text>
+  <rect x="540" y="164" width="80" height="44" rx="6" fill="#06c755"/>
+  <text x="580" y="191" font-size="12" fill="#ffffff" text-anchor="middle" font-weight="bold">Issue</text>
+
+  <!-- 標記 ① -->
+  <circle cx="500" cy="150" r="15" fill="#ff6d00"/>
+  <text x="500" y="155" font-size="14" fill="#ffffff" text-anchor="middle" font-weight="bold">①</text>
+  <rect x="650" y="150" width="220" height="80" rx="8" fill="#fff7ed" stroke="#ffd8a8"/>
+  <text x="760" y="172" font-size="12" fill="#333" text-anchor="middle">① 按 Issue 產生 token</text>
+  <text x="760" y="190" font-size="12" fill="#333" text-anchor="middle">這一長串字就是要填入</text>
+  <text x="760" y="208" font-size="12" fill="#333" text-anchor="middle">GitHub secret 的 LINE_TOKEN</text>
+
+  <line x1="1" y1="240" x2="899" y2="240" stroke="#eaeaea"/>
+
+  <!-- Basic settings: Your user ID -->
+  <text x="30" y="278" font-size="14" fill="#24292f" font-weight="bold">Basic settings — Your user ID</text>
+  <rect x="30" y="292" width="400" height="40" rx="6" fill="#f6f8fa" stroke="#d0d7de"/>
+  <text x="46" y="317" font-size="12" fill="#57606a" font-family="monospace">Uxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx</text>
+
+  <!-- 標記 ② -->
+  <circle cx="430" cy="278" r="15" fill="#ff6d00"/>
+  <text x="430" y="283" font-size="14" fill="#ffffff" text-anchor="middle" font-weight="bold">②</text>
+  <rect x="460" y="284" width="380" height="56" rx="8" fill="#fff7ed" stroke="#ffd8a8"/>
+  <text x="650" y="306" font-size="12" fill="#333" text-anchor="middle">② Basic settings 分頁裡的 Your user ID</text>
+  <text x="650" y="324" font-size="12" fill="#333" text-anchor="middle">這就是要填入 GitHub secret 的 LINE_USER</text>
+
+  <rect x="30" y="420" width="820" height="90" rx="8" fill="#f6f8fa" stroke="#eaeaea"/>
+  <text x="50" y="446" font-size="12" fill="#57606a">提醒：Messaging API 頁面下方還需要建立一個</text>
+  <text x="50" y="466" font-size="12" fill="#57606a">「teambot」名稱的 Provider／Channel（若尚未建立），</text>
+  <text x="50" y="486" font-size="12" fill="#57606a">並在 QR code 加該機器人為好友，才能收到訊息。</text>
+</svg>

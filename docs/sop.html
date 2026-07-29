@@ -1,0 +1,327 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<title>LINE 個人工作助理 — 架設手冊</title>
+<style>
+  @page { size: A4; margin: 16mm 15mm 18mm 15mm; }
+  * { box-sizing: border-box; }
+  body { font-family: "Microsoft JhengHei", "Noto Sans TC", sans-serif; color: #1c2733;
+         font-size: 11pt; line-height: 1.65; margin: 0; word-break: keep-all;
+         overflow-wrap: break-word; }
+  h1 { font-size: 24pt; margin: 0 0 4mm; color: #0b3550; }
+  h2 { font-size: 15pt; color: #0b3550; border-left: 5px solid #1a7fbf; padding-left: 8px;
+       margin: 8mm 0 3mm; break-after: avoid; }
+  h3 { font-size: 12pt; color: #14547e; margin: 4mm 0 1.5mm; break-after: avoid; }
+  p  { margin: 1.5mm 0; }
+  /* 每個邏輯區塊(標題+說明+圖/表)整組不跨頁 */
+  .unit { break-inside: avoid; }
+  .newpage { break-before: page; }
+  .cover { height: 250mm; display: flex; flex-direction: column; justify-content: center; }
+  .cover .sub { font-size: 13pt; color: #46617a; margin-top: 2mm; }
+  .cover .meta { margin-top: 26mm; color: #6b7f92; font-size: 10pt; }
+  .cover .band { height: 4px; width: 70mm; background: #1a7fbf; margin: 8mm 0; }
+  table { border-collapse: collapse; width: 100%; margin: 2.5mm 0; font-size: 10pt;
+          break-inside: avoid; }
+  th, td { border: 1px solid #c6d3de; padding: 3px 7px; text-align: left; vertical-align: top; }
+  th { background: #eaf2f8; color: #0b3550; white-space: nowrap; }
+  code { font-family: Consolas, monospace; background: #f0f4f8; padding: 0 4px;
+         border-radius: 3px; font-size: 9.5pt; white-space: nowrap; }
+  pre { background: #f0f4f8; border: 1px solid #d5e0ea; border-radius: 4px; padding: 7px 10px;
+        font-family: Consolas, monospace; font-size: 9pt; line-height: 1.45;
+        white-space: pre-wrap; break-inside: avoid; margin: 2mm 0; }
+  pre code { white-space: pre-wrap; background: none; padding: 0; }
+  .fig { text-align: center; margin: 3mm 0; break-inside: avoid; }
+  .fig img { max-width: 82%; border: 1px solid #dde6ee; border-radius: 6px; }
+  .fig .cap { font-size: 9pt; color: #6b7f92; margin-top: 1mm; }
+  .tip, .warn { border-radius: 6px; padding: 5px 11px; margin: 2.5mm 0; font-size: 10pt;
+                break-inside: avoid; }
+  .tip  { background: #eef7ee; border-left: 4px solid #4a9e57; }
+  .warn { background: #fdf3e7; border-left: 4px solid #e08a2e; }
+  .toc td { border: none; border-bottom: 1px dotted #c6d3de; padding: 4px 6px; }
+  ol, ul { margin: 1.5mm 0; padding-left: 7mm; }
+  ol li, ul li { margin: 1mm 0; break-inside: avoid; }
+</style>
+</head>
+<body>
+
+<!-- ===================== 封面 ===================== -->
+<div class="cover">
+  <h1>LINE 個人工作助理<br>架設手冊</h1>
+  <div class="band"></div>
+  <div class="sub">整理信件・回報行程・晨間市場分析 — 全自動推播到你的 LINE</div>
+  <div class="sub" style="font-size:10.5pt;">空白模板版:手冊中的「王小明 / A1234 / example.com.tw」皆為虛構範例,請替換為你自己的資料。每個人各自架設、各自的金鑰與資料,彼此完全獨立。</div>
+  <div class="meta">內部教學文件・文中畫面為示意圖,實際依各服務當下介面為準</div>
+</div>
+
+<!-- ===================== 目錄+總覽 ===================== -->
+<div class="newpage"></div>
+<div class="unit">
+<h2>目錄</h2>
+<table class="toc">
+  <tr><td>1. 這是什麼?系統總覽</td><td style="text-align:right">2. 事前準備清單</td></tr>
+  <tr><td>3. 步驟一:Fork 程式碼</td><td style="text-align:right">4. 步驟二:填寫 config.json</td></tr>
+  <tr><td>5. 步驟三:LINE 官方帳號與 Channel</td><td style="text-align:right">6. 步驟四:GitHub Secrets</td></tr>
+  <tr><td>7. 步驟五:Firebase 專案</td><td style="text-align:right">8. 步驟六:Apps Script 部署</td></tr>
+  <tr><td>9. 步驟七:排程(含修改時段)</td><td style="text-align:right">10. 步驟八(選配):市場整理分析</td></tr>
+  <tr><td>11. 日常使用</td><td style="text-align:right">12. 測試與除錯・13. 隱私原則</td></tr>
+</table>
+</div>
+
+<div class="unit">
+<h2>1. 這是什麼?系統總覽</h2>
+<p>這套小助理每個上班日固定時段(預設 <b>07:05 / 09:05 / 11:05 / 13:05 / 15:05 / 17:05</b>)推一則 LINE 訊息給你:</p>
+<ul>
+  <li><b>📧 信件整理</b> — 公司信箱未讀信,依客戶分組、附急迫度判讀,以及已回信確認。</li>
+  <li><b>🗓️ 今日行程</b> — 會議室系統裡與你相關的會議+你 Google 日曆上的活動。</li>
+  <li><b>🧭 市場整理分析(選配)</b> — 第一個時段(07:05)附一段 AI 晨報,預設涵蓋台美股大盤與美元匯率,主題可自訂增減。</li>
+</ul>
+<p>平常用「回覆 LINE 訊息」下指令,例如 <code>王大明不用回</code> 之後的報告就不再顯示這位寄件者的未讀信。</p>
+</div>
+
+<div class="fig unit"><img src="img/00-line-report.svg" style="max-width:52%"><div class="cap">圖 1:成品示意 — 機器人報告與指令往返</div></div>
+
+<div class="unit">
+<h3>架構一覽(誰在做什麼)</h3>
+<table>
+  <tr><th>元件</th><th>角色</th><th>放在哪</th></tr>
+  <tr><td>GitHub Actions</td><td>定時執行主程式:讀信箱/會議室/行情,組報告推 LINE</td><td>你 fork 的 repo(免費)</td></tr>
+  <tr><td>Apps Script</td><td>接收 LINE 指令寫入 Firebase;並負責定時觸發報告</td><td>你的 Google 帳號(免費)</td></tr>
+  <tr><td>Firebase Firestore</td><td>存「不用回」名單等個人設定</td><td>你自己的專案(免費)</td></tr>
+  <tr><td>LINE Messaging API</td><td>推播訊息、接收回覆</td><td>你自己的 channel(免費)</td></tr>
+</table>
+<div class="tip">每位同事 fork 一份、自己的金鑰、自己的 Firebase——<b>互相看不到彼此的任何資料</b>。</div>
+</div>
+
+<div class="unit">
+<h2>2. 事前準備清單</h2>
+<table>
+  <tr><th>#</th><th>需要什麼</th><th>去哪裡拿</th><th>費用</th></tr>
+  <tr><td>1</td><td>GitHub 帳號</td><td>github.com</td><td>免費</td></tr>
+  <tr><td>2</td><td>LINE Messaging API channel</td><td>developers.line.biz</td><td>免費</td></tr>
+  <tr><td>3</td><td>公司信箱 IMAP 帳密與主機</td><td>詢問資訊部門(走 TLS 加密)</td><td>—</td></tr>
+  <tr><td>4</td><td>自己的 Firebase 專案</td><td>console.firebase.google.com</td><td>免費</td></tr>
+  <tr><td>5</td><td>(選配)會議室系統共用 project id</td><td>詢問已在用的同事</td><td>—</td></tr>
+  <tr><td>6</td><td>(選配)市場分析金鑰</td><td>見第 10 章(有免費與低費用選項)</td><td>視方案</td></tr>
+</table>
+<div class="warn">全程<b>所有密碼與金鑰只放 GitHub Secrets 或 Apps Script 指令碼屬性</b>——不出現在任何程式碼或設定檔。</div>
+</div>
+
+<!-- ===================== 步驟一+二 ===================== -->
+<div class="unit">
+<h2>3. 步驟一:Fork 程式碼</h2>
+<ol>
+  <li>登入 GitHub,打開主管/同事提供的 repo 網址。</li>
+  <li>按右上角 <b>Fork</b>,把專案複製到你自己的帳號下。之後所有操作都在<b>你的 fork</b> 進行。</li>
+</ol>
+</div>
+<div class="fig unit"><img src="img/01-fork.svg"><div class="cap">圖 2:Fork 按鈕位置</div></div>
+
+<div class="unit">
+<h2>4. 步驟二:填寫 config.json</h2>
+<p>把 <code>config.example.json</code> 複製改名為 <code>config.json</code>,逐欄填入你的資料。此檔<b>不會被上傳</b>,也<b>不含密碼</b>。</p>
+</div>
+<div class="fig unit"><img src="img/02-config.svg"><div class="cap">圖 3:config.json(全為虛構範例)</div></div>
+<div class="unit">
+<table>
+  <tr><th>欄位</th><th>意思</th></tr>
+  <tr><td>me_id / me_name</td><td>你的工號與姓名(比對會議、辨識信件)</td></tr>
+  <tr><td>mention_aliases</td><td>代表「這封信在講我」的字串:英文名、縮寫、中文姓名</td></tr>
+  <tr><td>report_title</td><td>每則訊息的第一行,例:「小明!跟你報告~」</td></tr>
+  <tr><td>meeting_project</td><td>共用會議室系統 project id(唯讀;沒用就留空)</td></tr>
+  <tr><td>directives_project</td><td><b>你自己的</b> Firebase project id(第 7 章建立)</td></tr>
+  <tr><td>mail_host / internal_domain</td><td>IMAP 主機;公司信箱網域(此網域的信標為「內部」)</td></tr>
+  <tr><td>customer_map / thread_signals</td><td>寄件網域→客戶簡稱;信件內容關鍵字→客戶</td></tr>
+  <tr><td>role_prompt</td><td>一句話描述你的職務(AI 判斷信件緩急與分析視角用)</td></tr>
+  <tr><td>report_hours / offday_hours</td><td>上班日/假日的報告時段(預設 [7,9,11,13,15,17] / [11,17])</td></tr>
+  <tr><td>analysis_topics</td><td>市場分析要哪幾節(見第 10 章)</td></tr>
+</table>
+</div>
+
+<!-- ===================== 步驟三 ===================== -->
+<div class="newpage"></div>
+<div class="unit">
+<h2>5. 步驟三:LINE 官方帳號與 Channel</h2>
+<ol>
+  <li>到 <b>developers.line.biz</b> 用 LINE 帳號登入,建立 Provider。</li>
+  <li>Provider 底下建立 <b>Messaging API channel</b>。</li>
+  <li><b>Messaging API 分頁 → Channel access token → Issue</b>:產生的長字串= <code>LINE_TOKEN</code>。</li>
+  <li><b>Basic settings 分頁 → Your user ID</b>(U 開頭)= <code>LINE_USER</code>。</li>
+  <li>用 QR code <b>把機器人加為好友</b>(不加收不到推播)。</li>
+  <li>到 LINE Official Account Manager 關閉「自動回應訊息」,避免每次指令多一句罐頭回覆。</li>
+</ol>
+</div>
+<div class="fig unit"><img src="img/04-line-channel.svg"><div class="cap">圖 4:token 與 userId 的位置</div></div>
+
+<!-- ===================== 步驟四 ===================== -->
+<div class="newpage"></div>
+<div class="unit">
+<h2>6. 步驟四:GitHub Secrets</h2>
+<p>你的 fork:<b>Settings → Secrets and variables → Actions → New repository secret</b>,逐一新增:</p>
+<table>
+  <tr><th>Secret 名稱</th><th>內容</th></tr>
+  <tr><td>LINE_TOKEN / LINE_USER</td><td>步驟三取得的 token 與 userId</td></tr>
+  <tr><td>MAIL_USER / MAIL_PW / MAIL_HOST</td><td>公司信箱帳號、密碼、IMAP 主機</td></tr>
+  <tr><td>CONFIG_JSON</td><td><b>整份 config.json 內容原樣貼上</b>(排程執行時靠它重建設定)</td></tr>
+  <tr><td>GCAL_ICS_URL(選配)</td><td>Google 日曆「私人 iCal 網址」,行程併入報告</td></tr>
+  <tr><td>ANTHROPIC_API_KEY 或 CLAUDE_CODE_OAUTH_TOKEN(選配)</td><td>市場分析引擎,見第 10 章</td></tr>
+</table>
+<div class="warn">之後每次修改 config.json,記得<b>同步更新 CONFIG_JSON</b>,否則排程跑的還是舊設定。</div>
+</div>
+<div class="fig unit"><img src="img/03-secrets.svg"><div class="cap">圖 5:Secrets 設定頁</div></div>
+
+<!-- ===================== 步驟五 ===================== -->
+<div class="newpage"></div>
+<div class="unit">
+<h2>7. 步驟五:建立自己的 Firebase 專案</h2>
+<ol>
+  <li><b>console.firebase.google.com</b> 建立新專案(免費 Spark 方案)。</li>
+  <li>左側 <b>建置 → Firestore Database → 建立資料庫</b>(正式模式)。</li>
+  <li><b>規則</b>分頁貼上下方內容後發布(把 a1234 換成你的工號小寫):</li>
+</ol>
+<pre>rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    match /a1234_directives/state {
+      allow read: if true;
+      allow write: if false;   // 寫入只透過你自己的 Apps Script
+    }
+    match /{document=**} { allow read, write: if false; }
+  }
+}</pre>
+<div class="tip">這個專案只存你的指令狀態,<b>務必用自己的專案</b>——這是同事間資料隔離的關鍵。</div>
+</div>
+<div class="fig unit"><img src="img/09-firebase.svg"><div class="cap">圖 6:建立專案與 Firestore 規則</div></div>
+
+<!-- ===================== 步驟六 ===================== -->
+<div class="newpage"></div>
+<div class="unit">
+<h2>8. 步驟六:部署 Apps Script(LINE 指令機器人)</h2>
+<ol>
+  <li><b>script.google.com → 新增專案</b>,把 <code>line_webhook.gs</code> 整份貼入。</li>
+  <li>改最上面兩個常數:<code>ME_ID</code>(=me_id)、<code>DIR_PROJECT</code>(=你的 Firebase project id)。</li>
+  <li><b>專案設定 → 指令碼屬性</b>:新增 <code>LINE_USER_ID</code> 與 <code>LINE_TOKEN</code>。</li>
+  <li>依檔頭 SETUP 註解把兩個 OAuth scope 加進資訊清單。</li>
+</ol>
+</div>
+<div class="fig unit"><img src="img/05-apps-script.svg"><div class="cap">圖 7:編輯器與指令碼屬性</div></div>
+<div class="unit">
+<ol start="5">
+  <li><b>部署 → 新增部署作業 → 網頁應用程式</b>:執行身分=<b>我</b>、存取權=<b>任何人</b> → 部署 → <b>複製 /exec 網址</b>。</li>
+  <li>回 LINE Developers <b>Messaging API 分頁 → Webhook settings</b>:貼上 /exec 網址、開啟 <b>Use webhook</b>、按 <b>Verify</b> 應顯示 Success。</li>
+</ol>
+<div class="warn">一致性檢查:<code>ME_ID</code>=config 的 me_id、<code>DIR_PROJECT</code>=config 的 directives_project。<b>之後每次改 .gs 都要 Manage deployments → New version 重新部署</b>才生效。</div>
+</div>
+<div class="fig unit"><img src="img/06-deploy.svg" style="max-width:70%"><div class="cap">圖 8:部署為網頁應用程式</div></div>
+<div class="fig unit"><img src="img/07-webhook.svg" style="max-width:70%"><div class="cap">圖 9:webhook 綁定</div></div>
+
+<!-- ===================== 步驟七 ===================== -->
+<div class="newpage"></div>
+<div class="unit">
+<h2>9. 步驟七:排程(預設 07:05 起,每日六班)</h2>
+<p>GitHub 內建 cron 在免費方案常延遲或被跳過,所以排程放在 Apps Script(跟步驟六同一個專案)。照 <code>line_webhook.gs</code> 檔案最下方「report scheduler」區的 SETUP 做:</p>
+<ol>
+  <li>建 GitHub <b>fine-grained personal access token</b>:GitHub → Settings → Developer settings → Fine-grained tokens → Generate。Repository access 只選你的 fork;Permissions → <b>Actions: Read and write</b>。</li>
+  <li>Apps Script <b>指令碼屬性</b>再加兩筆:<code>GH_TOKEN</code>(剛才的 token)、<code>GH_REPO</code>(例 <code>yourname/teambot</code>)。</li>
+  <li>專案設定 → 時區選 <b>Asia/Taipei</b>。</li>
+  <li>函式選單選 <b>setupTriggers</b> → 執行一次。完成——每天 07:05/09:05/11:05/13:05/15:05/17:05 自動發報。</li>
+</ol>
+<h3>想修改時段?</h3>
+<table>
+  <tr><th>改哪裡</th><th>怎麼改</th></tr>
+  <tr><td>line_webhook.gs</td><td><code>TRIGGER_HOURS = [7, 9, 11, 13, 15, 17]</code> 改成你要的小時清單</td></tr>
+  <tr><td>config.json</td><td><code>report_hours</code> 改成同一份清單(兩邊要一致),並更新 CONFIG_JSON secret</td></tr>
+  <tr><td>最後必做</td><td><b>重跑一次 setupTriggers()</b>——已建立的觸發器不會自己跟著程式碼變</td></tr>
+</table>
+<div class="tip">週末與國定假日(依政府行事曆)只發 <code>offday_hours</code> 的時段(預設 11:05 與 17:05)。</div>
+</div>
+
+<!-- ===================== 步驟八 分析 ===================== -->
+<div class="newpage"></div>
+<div class="unit">
+<h2>10. 步驟八(選配):晨間市場整理分析</h2>
+<p>啟用後,每天<b>第一個時段(預設 07:05)</b>的報告會多一段 AI 晨報。<b>預設兩節:台美股大盤、美元匯率</b>——以程式抓取的即時行情+免費公開新聞為底,經網路查證撰寫,規則明定「行情解讀可以、買賣建議不行」。不啟用的話報告照常,只是沒有這段。</p>
+<h3>費用怎麼選(重點:不必為了它訂閱 Claude)</h3>
+<table>
+  <tr><th>你的情況</th><th>做法</th><th>費用</th></tr>
+  <tr><td><b>沒有訂閱 Claude(最常見)</b></td><td>到 console.anthropic.com 儲值、建 API key → 設為 Secret <code>ANTHROPIC_API_KEY</code></td><td>按量計費:一天一次約<b>每月 NT$30–100</b>,最低儲值 US$5 可跑數月</td></tr>
+  <tr><td>已訂閱 Claude(Pro/Max)</td><td>本機裝 Claude Code 登入後跑 <code>claude setup-token</code> → 設為 Secret <code>CLAUDE_CODE_OAUTH_TOKEN</code></td><td><b>零新增費用</b>(用你已付的訂閱額度,一天一次無感)</td></tr>
+  <tr><td>只為這功能考慮訂閱?</td><td>不建議——訂閱約 US$20/月起,單為晨報不划算,走第一列的 API 按量即可</td><td>—</td></tr>
+</table>
+<p>兩個金鑰都設定時,以 <code>ANTHROPIC_API_KEY</code> 優先。</p>
+</div>
+
+<div class="unit">
+<h3>自訂分析內容(改 config 即可,不用改程式)</h3>
+<p>config.json 的 <code>analysis_topics</code> 清單決定要哪幾節與順序。可選主題與各節的預設資料來源如下——來源都是免費公開管道;想換來源,<code>briefing.py</code> 的 <code>_market_articles()</code> 每個來源旁都有註解標明改哪一行:</p>
+<table>
+  <tr><th>主題(填入 analysis_topics 的值)</th><th>預設啟用</th><th>資料來源(可修改)</th></tr>
+  <tr><td>台美股大盤</td><td>✅</td><td>Yahoo Finance 行情(台股加權、美股四大指數)</td></tr>
+  <tr><td>美元匯率</td><td>✅</td><td>Yahoo 行情(美元/台幣、美債殖利率)+中央銀行新聞稿 RSS</td></tr>
+  <tr><td>鋼鐵原料</td><td>—</td><td>MoneyDJ 鋼鐵分類新聞+銅價</td></tr>
+  <tr><td>石油能源</td><td>—</td><td>OilPrice.com RSS</td></tr>
+  <tr><td>虛擬貨幣與黃金</td><td>—</td><td>Yahoo 行情(比特幣、黃金)</td></tr>
+  <tr><td>陸日韓市場</td><td>—</td><td>Yahoo 行情(上證、恒生、日經225、KOSPI)</td></tr>
+  <tr><td>AI動態</td><td>—</td><td>網路搜尋(輸出附消息來源名稱)</td></tr>
+</table>
+<p>範例——想要「大盤+匯率+AI 消息」:</p>
+<pre>"analysis_topics": ["台美股大盤", "美元匯率", "AI動態"]</pre>
+<div class="warn">改完 analysis_topics 記得同步更新 <code>CONFIG_JSON</code> secret。</div>
+<h3>測試</h3>
+<p>Actions 分頁 → briefing → <b>Run workflow</b>,cmd 欄填 <code>marketbrief</code>:只送出分析段(不動信件/行程),一至五分鐘內 LINE 會收到「【測試】🧭 市場整理分析」。</p>
+</div>
+
+<!-- ===================== 日常+測試 ===================== -->
+<div class="newpage"></div>
+<div class="unit">
+<h2>11. 日常使用</h2>
+<table>
+  <tr><th>LINE 指令</th><th>效果</th></tr>
+  <tr><td>王大明不用回</td><td>之後的報告不再顯示這位寄件者的未讀信(直到解除)</td></tr>
+  <tr><td>王大明這次不用回</td><td>只跳過下一次報告</td></tr>
+  <tr><td>取消封鎖 王大明</td><td>解除封鎖,恢復顯示</td></tr>
+</table>
+<ul>
+  <li><b>信件整理</b>:未讀信依客戶分組附摘要與急迫度;已讀/已回的信自動歸檔到客戶資料夾。</li>
+  <li><b>今日行程</b>:會議室系統中出席名單有你的會議+你的 Google 日曆,已開始的自動略過。</li>
+</ul>
+</div>
+
+<div class="unit">
+<h2>12. 測試與除錯</h2>
+<h3>裝完後的三個檢查</h3>
+<ol>
+  <li><b>Actions 手動跑一次</b>(cmd 留 report):一分鐘內 LINE 應收到報告。</li>
+  <li><b>指令機器人</b>:傳「測試不用回」應回覆已封鎖;「取消封鎖 測試」還原。</li>
+  <li><b>行程</b>:比對報告與你的日曆/會議室系統。</li>
+</ol>
+</div>
+<div class="fig unit"><img src="img/08-run-workflow.svg"><div class="cap">圖 10:手動觸發 workflow</div></div>
+<div class="unit">
+<h3>常見問題</h3>
+<table>
+  <tr><th>症狀</th><th>原因與解法</th></tr>
+  <tr><td>Actions 失敗,log 提到 CONFIG_JSON</td><td>Secret 沒設或不是合法 JSON——整份 config.json 重貼</td></tr>
+  <tr><td>收不到 LINE 訊息</td><td>機器人沒加好友;或 LINE_TOKEN / LINE_USER 貼錯</td></tr>
+  <tr><td>指令沒反應</td><td>webhook 沒 Verify;或 .gs 改了沒 New version 重新部署</td></tr>
+  <tr><td>報告時間不對/沒發</td><td>TRIGGER_HOURS 改了沒重跑 setupTriggers();或 Apps Script 時區不是 Asia/Taipei</td></tr>
+  <tr><td>信件區顯示讀取失敗</td><td>MAIL_* secrets 有誤,或信箱不支援 IMAP——找資訊部門</td></tr>
+  <tr><td>會議沒出現</td><td>config 的 me_id 與會議室系統工號不一致</td></tr>
+  <tr><td>市場分析沒出現</td><td>兩個分析金鑰都沒設(本來就選配);或看 Actions log</td></tr>
+</table>
+</div>
+
+<div class="unit">
+<h2>13. 隱私與安全原則</h2>
+<ul>
+  <li><b>資料隔離</b>:各自的 fork、Secrets、Firebase——你的信箱內容與名單別人碰不到。</li>
+  <li><b>密碼永不進程式碼</b>:金鑰只存 GitHub Secrets 與指令碼屬性;config.json 不含密碼且不上傳。</li>
+  <li><b>信箱連線走驗證過的 TLS</b>,請勿為排錯關閉憑證驗證。</li>
+  <li><b>唯一共用</b>的是會議室系統 project id(本來就全公司唯讀共用)。</li>
+  <li>停用時:刪 fork、刪 Firebase 專案、刪 LINE channel,即完全清除。</li>
+</ul>
+<p style="margin-top:8mm;color:#6b7f92;font-size:9pt;">本手冊所有畫面均為示意圖;文中人名、工號、網域、金額皆為虛構範例。費用為撰寫當下的約略值,以各服務官網為準。</p>
+</div>
+
+</body>
+</html>

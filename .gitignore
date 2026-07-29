@@ -1,0 +1,6 @@
+# Your personal config — never commit it. Copy config.example.json to config.json.
+config.json
+
+# Python
+__pycache__/
+*.pyc

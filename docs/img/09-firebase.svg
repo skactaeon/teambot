@@ -1,0 +1,65 @@
+<!-- 示意圖，非實際畫面截圖；操作介面可能隨服務改版而略有不同 -->
+<svg viewBox="0 0 900 560" xmlns="http://www.w3.org/2000/svg" font-family="'Noto Sans TC','Microsoft JhengHei',sans-serif">
+  <rect x="0" y="0" width="900" height="560" rx="16" fill="#ffffff" stroke="#e0e0e0"/>
+  <rect x="0" y="0" width="900" height="34" rx="16" fill="#f2f2f2"/>
+  <rect x="0" y="18" width="900" height="16" fill="#f2f2f2"/>
+  <g stroke="#6b7075" stroke-width="1.6" fill="none"><line x1="812" y1="17" x2="824" y2="17"/><rect x="840" y="11" width="12" height="12" rx="1"/><line x1="868" y1="11" x2="880" y2="23"/><line x1="868" y1="23" x2="880" y2="11"/></g>
+
+  <rect x="0" y="34" width="900" height="50" fill="#ff9100"/>
+  <text x="30" y="65" font-size="16" fill="#ffffff" font-weight="bold">🔥 Firebase Console</text>
+
+  <!-- 分隔線 -->
+  <line x1="450" y1="84" x2="450" y2="560" stroke="#eaeaea" stroke-width="2"/>
+
+  <!-- 左半：建立專案 -->
+  <text x="30" y="112" font-size="14" fill="#24292f" font-weight="bold">建立新專案</text>
+
+  <text x="30" y="146" font-size="12" fill="#57606a">專案名稱</text>
+  <rect x="30" y="156" width="380" height="40" rx="6" fill="#f6f8fa" stroke="#d0d7de"/>
+  <text x="46" y="182" font-size="13" fill="#333">ming-teambot</text>
+
+  <!-- 標記 ① -->
+  <circle cx="420" cy="176" r="15" fill="#ff6d00"/>
+  <text x="420" y="181" font-size="14" fill="#ffffff" text-anchor="middle" font-weight="bold">①</text>
+  <rect x="30" y="212" width="400" height="66" rx="8" fill="#fff7ed" stroke="#ffd8a8"/>
+  <text x="230" y="234" font-size="12" fill="#333" text-anchor="middle">① 建立自己的專案</text>
+  <text x="230" y="252" font-size="12" fill="#333" text-anchor="middle">（免費 Spark 方案即可，</text>
+  <text x="230" y="270" font-size="12" fill="#333" text-anchor="middle">不需要信用卡）</text>
+
+  <rect x="30" y="300" width="140" height="36" rx="6" fill="#ff9100"/>
+  <text x="100" y="323" font-size="12" fill="#ffffff" text-anchor="middle" font-weight="bold">建立專案</text>
+
+  <line x1="30" y1="360" x2="420" y2="360" stroke="#eaeaea"/>
+
+  <!-- 標記 ② -->
+  <circle cx="46" cy="392" r="15" fill="#ff6d00"/>
+  <text x="46" y="397" font-size="14" fill="#ffffff" text-anchor="middle" font-weight="bold">②</text>
+  <text x="70" y="384" font-size="12" fill="#333">② 選單路徑：</text>
+  <text x="70" y="402" font-size="12" fill="#1a1a1a" font-weight="bold">建置 → Firestore Database → 建立資料庫</text>
+
+  <rect x="30" y="420" width="400" height="40" rx="6" fill="#f6f8fa" stroke="#eaeaea"/>
+  <text x="46" y="444" font-size="11" fill="#57606a">建置 ▸ Firestore Database ▸ 建立資料庫</text>
+
+  <!-- 右半：Firestore 規則 -->
+  <text x="480" y="112" font-size="14" fill="#24292f" font-weight="bold">Firestore Database — 規則</text>
+
+  <rect x="480" y="126" width="390" height="46" fill="#f6f8fa" stroke="#eaeaea"/>
+  <text x="496" y="150" font-size="11" fill="#57606a">資料 　索引　規則　用量</text>
+  <rect x="616" y="132" width="46" height="24" rx="4" fill="#fff7ed"/>
+  <text x="639" y="149" font-size="11" fill="#ff6d00" text-anchor="middle" font-weight="bold">規則</text>
+
+  <rect x="480" y="180" width="390" height="220" fill="#1e1e1e"/>
+  <text x="496" y="206" font-size="11" font-family="monospace"><tspan fill="#569cd6">match</tspan><tspan fill="#d4d4d4"> /a1234_directives/state {</tspan></text>
+  <text x="512" y="228" font-size="11" font-family="monospace"><tspan fill="#569cd6">allow</tspan><tspan fill="#d4d4d4"> read: </tspan><tspan fill="#569cd6">if</tspan><tspan fill="#d4d4d4"> </tspan><tspan fill="#ce9178">true</tspan><tspan fill="#d4d4d4">;</tspan></text>
+  <text x="512" y="250" font-size="11" font-family="monospace"><tspan fill="#569cd6">allow</tspan><tspan fill="#d4d4d4"> write: </tspan><tspan fill="#569cd6">if</tspan><tspan fill="#d4d4d4"> </tspan><tspan fill="#ce9178">false</tspan><tspan fill="#d4d4d4">;</tspan></text>
+  <text x="496" y="272" font-size="11" fill="#d4d4d4" font-family="monospace">}</text>
+
+  <!-- 標記 ③ -->
+  <circle cx="560" cy="206" r="15" fill="#ff6d00"/>
+  <text x="560" y="211" font-size="14" fill="#ffffff" text-anchor="middle" font-weight="bold">③</text>
+
+  <rect x="480" y="410" width="390" height="80" rx="8" fill="#fff7ed" stroke="#ffd8a8"/>
+  <text x="675" y="432" font-size="12" fill="#333" text-anchor="middle">③ 規則裡的 a1234 要換成</text>
+  <text x="675" y="450" font-size="12" fill="#333" text-anchor="middle">你自己的 me_id（全部小寫），</text>
+  <text x="675" y="468" font-size="12" fill="#333" text-anchor="middle">否則寫入路徑會對不上、機器人讀不到資料</text>
+</svg>

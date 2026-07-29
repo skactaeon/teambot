@@ -1,0 +1,37 @@
+{
+  "_comment": "Copy to config.json and fill in. config.json is gitignored — but nothing here is a password anyway; secrets live in GitHub Actions secrets (see README).",
+
+  "me_id": "A1234",
+  "me_name": "王小明",
+  "mention_aliases": ["ming", "xiaoming", "王小明"],
+
+  "report_title": "小明！跟你報告~",
+
+  "meeting_project": "",
+  "directives_project": "",
+
+  "sent_folders": ["INBOX/Sent", "INBOX/Sent Messages", "INBOX/&W8RO9lCZTv0-"],
+
+  "internal_domain": "example.com.tw",
+  "internal_label": "內部",
+
+  "group_domains": {},
+
+  "customer_map": {},
+
+  "thread_signals": [
+    ["example-corp.com", "ExampleCorp"],
+    ["示範公司", "DemoCo"]
+  ],
+
+  "mail_host": "mail.example.com.tw",
+  "role_prompt": "在製造業擔任業務助理",
+
+  "bank_domains": [],
+  "ad_domains": [],
+
+  "report_hours": [7, 9, 11, 13, 15, 17],
+  "analysis_topics": ["台美股大盤", "美元匯率"],
+
+  "offday_hours": [11, 17]
+}

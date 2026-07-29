@@ -1,0 +1,52 @@
+<!-- 示意圖，非實際畫面截圖；操作介面可能隨服務改版而略有不同 -->
+<svg viewBox="0 0 900 560" xmlns="http://www.w3.org/2000/svg" font-family="'Noto Sans TC','Microsoft JhengHei',sans-serif">
+  <rect x="0" y="0" width="900" height="560" rx="16" fill="#ffffff" stroke="#e0e0e0"/>
+  <rect x="0" y="0" width="900" height="34" rx="16" fill="#f2f2f2"/>
+  <rect x="0" y="18" width="900" height="16" fill="#f2f2f2"/>
+  <g stroke="#6b7075" stroke-width="1.6" fill="none"><line x1="812" y1="17" x2="824" y2="17"/><rect x="840" y="11" width="12" height="12" rx="1"/><line x1="868" y1="11" x2="880" y2="23"/><line x1="868" y1="23" x2="880" y2="11"/></g>
+
+  <rect x="0" y="34" width="900" height="50" fill="#4285f4"/>
+  <text x="30" y="65" font-size="16" fill="#ffffff" font-weight="bold">新增部署作業</text>
+
+  <!-- 對話框 -->
+  <rect x="60" y="110" width="780" height="280" rx="10" fill="#ffffff" stroke="#d0d7de"/>
+  <text x="90" y="146" font-size="14" fill="#24292f" font-weight="bold">類型</text>
+  <rect x="90" y="158" width="300" height="34" rx="6" fill="#f6f8fa" stroke="#d0d7de"/>
+  <text x="106" y="180" font-size="12" fill="#333">🌐 網頁應用程式</text>
+
+  <text x="90" y="216" font-size="14" fill="#24292f" font-weight="bold">執行身分</text>
+  <rect x="90" y="228" width="300" height="34" rx="6" fill="#f6f8fa" stroke="#d0d7de"/>
+  <text x="106" y="250" font-size="12" fill="#333">我 (ming.example@example.com.tw)</text>
+
+  <text x="90" y="286" font-size="14" fill="#24292f" font-weight="bold">具有存取權的使用者</text>
+  <rect x="90" y="298" width="300" height="34" rx="6" fill="#fff7ed" stroke="#ff6d00" stroke-width="2"/>
+  <text x="106" y="320" font-size="12" fill="#ff6d00" font-weight="bold">任何人</text>
+
+  <!-- 標記 ① -->
+  <circle cx="410" cy="315" r="15" fill="#ff6d00"/>
+  <text x="410" y="320" font-size="14" fill="#ffffff" text-anchor="middle" font-weight="bold">①</text>
+  <rect x="440" y="286" width="360" height="60" rx="8" fill="#fff7ed" stroke="#ffd8a8"/>
+  <text x="620" y="308" font-size="12" fill="#333" text-anchor="middle">① 一定要選「任何人」，GitHub Actions</text>
+  <text x="620" y="326" font-size="12" fill="#333" text-anchor="middle">才能在沒有登入的情況下呼叫這支網址</text>
+
+  <!-- Deploy 按鈕 -->
+  <rect x="700" y="352" width="110" height="34" rx="6" fill="#1a73e8"/>
+  <text x="755" y="374" font-size="13" fill="#ffffff" text-anchor="middle" font-weight="bold">Deploy</text>
+
+  <!-- 標記 ② -->
+  <circle cx="700" cy="410" r="15" fill="#ff6d00"/>
+  <text x="700" y="415" font-size="14" fill="#ffffff" text-anchor="middle" font-weight="bold">②</text>
+  <text x="640" y="440" font-size="12" fill="#1a1a1a" text-anchor="middle">② 按下藍色 Deploy 鈕完成部署</text>
+
+  <!-- 部署完成畫面 -->
+  <rect x="60" y="410" width="580" height="70" rx="8" fill="#f6f8fa" stroke="#eaeaea"/>
+  <text x="76" y="434" font-size="12" fill="#24292f" font-weight="bold">網頁應用程式 URL</text>
+  <rect x="76" y="444" width="420" height="26" rx="4" fill="#ffffff" stroke="#d0d7de"/>
+  <text x="86" y="462" font-size="11" fill="#57606a" font-family="monospace">https://script.google.com/macros/s/xxxx/exec</text>
+  <text x="510" y="462" font-size="13" fill="#57606a">⧉</text>
+
+  <!-- 標記 ③ -->
+  <circle cx="510" cy="430" r="15" fill="#ff6d00"/>
+  <text x="510" y="435" font-size="14" fill="#ffffff" text-anchor="middle" font-weight="bold">③</text>
+  <text x="360" y="500" font-size="12" fill="#1a1a1a" text-anchor="middle">③ 複製這串 /exec 網址，下一步會用在 LINE 的 Webhook URL 設定</text>
+</svg>
